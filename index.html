@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico Proyecto de Vida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --c1: #1a1a2e;
+      --c2: #e8e0d4;
+      --c3: #c9a96e;
+      --c4: #f5f0e8;
+      --c5: #7a6b58;
+      --font-display: 'DM Serif Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--c4);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+      color: var(--c1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .header-tag {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c3);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--c1);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .header p {
+      font-size: 15px;
+      color: var(--c5);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .progress-bar {
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 3px;
+      background: #d9d0c4;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--c3);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: var(--c5);
+      min-width: 48px;
+      text-align: right;
+    }
+
+    .card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 18px;
+      padding: 2rem;
+      border: 1px solid #e0d8ce;
+      animation: slideIn 0.4s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .block-label {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c3);
+      font-weight: 500;
+      background: #fdf7ed;
+      border: 1px solid #e8d8b8;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    .block-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--c1);
+      margin-bottom: 0.5rem;
+    }
+
+    .block-desc {
+      font-size: 13px;
+      color: var(--c5);
+      margin-bottom: 1.75rem;
+      line-height: 1.6;
+    }
+
+    .question {
+      margin-bottom: 1.5rem;
+    }
+
+    .question label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--c1);
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .question label .q-num {
+      color: var(--c3);
+      font-weight: 400;
+      margin-right: 4px;
+    }
+
+    .question textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px 14px;
+      border: 1.5px solid #e0d8ce;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--c1);
+      background: var(--c4);
+      resize: vertical;
+      transition: border-color 0.2s;
+      line-height: 1.6;
+    }
+
+    .question textarea:focus {
+      outline: none;
+      border-color: var(--c3);
+      background: white;
+    }
+
+    .question textarea::placeholder { color: #b8aea2; }
+
+    .question select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e0d8ce;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--c1);
+      background: var(--c4);
+      appearance: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .question select:focus { outline: none; border-color: var(--c3); }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.75rem;
+      gap: 12px;
+    }
+
+    .btn-back {
+      padding: 10px 20px;
+      border: 1.5px solid #d0c8bc;
+      border-radius: 10px;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--c5);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover { background: var(--c4); }
+
+    .btn-next {
+      padding: 12px 28px;
+      background: var(--c1);
+      color: var(--c2);
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex: 1;
+      max-width: 220px;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-next:hover { background: #2d2d4a; transform: translateY(-1px); }
+    .btn-next:active { transform: translateY(0); }
+    .btn-next:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .loading-state {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #e0d8ce;
+      border-top-color: var(--c3);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 1.5rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-state p { font-size: 15px; color: var(--c5); }
+    .loading-state small {
+      font-size: 12px;
+      color: #b8aea2;
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    .result-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 18px;
+      border: 1px solid #e0d8ce;
+      overflow: hidden;
+      animation: slideIn 0.4s ease;
+    }
+
+    .result-header {
+      background: var(--c1);
+      padding: 2rem;
+      color: var(--c2);
+    }
+
+    .result-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-header p { font-size: 13px; opacity: 0.6; letter-spacing: 0.05em; }
+
+    .result-body { padding: 2rem; }
+
+    .result-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--c1);
+      margin: 1.5rem 0 0.75rem;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e8e0d4;
+    }
+
+    .result-body h3:first-child { margin-top: 0; }
+
+    .result-body p {
+      font-size: 14px;
+      color: #3a3530;
+      line-height: 1.75;
+      margin-bottom: 0.75rem;
+    }
+
+    .result-body ul, .result-body ol {
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .result-body li {
+      font-size: 14px;
+      color: #3a3530;
+      line-height: 1.7;
+      margin-bottom: 0.3rem;
+    }
+
+    .result-body strong { color: var(--c1); font-weight: 500; }
+
+    .phase-badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.5rem;
+    }
+
+    .phase-short { background: #e8f4e8; color: #2d6a2d; }
+    .phase-mid { background: #fdf3e3; color: #8a5a00; }
+    .phase-long { background: #e8e8f8; color: #3a3a8a; }
+
+    .btn-restart {
+      display: block;
+      margin: 1.5rem auto 0;
+      padding: 12px 28px;
+      background: var(--c1);
+      color: var(--c2);
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-restart:hover { background: #2d2d4a; }
+
+    .error-msg {
+      background: #fdf0f0;
+      border: 1px solid #f0c0c0;
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 13px;
+      color: #8a2020;
+      margin-top: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-tag">Proyecto de Vida</div>
+    <h1>Tu diagnóstico<br><em>profesional</em></h1>
+    <p>Responde con honestidad. No hay respuestas correctas.<br>La IA analizará tus patrones y construirá tu plan.</p>
+  </div>
+
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <span class="progress-label" id="progressLabel">0 / 4</span>
+  </div>
+
+  <div id="stepContainer"></div>
+
+  <script>
+    const blocks = [
+      {
+        id: 'pasado', label: 'Bloque 1 — Pasado',
+        title: 'Tu historia laboral',
+        desc: 'Reflexiona sobre tu trayectoria. Lo que fue, lo que aprendiste, lo que dejaste atrás.',
+        questions: [
+          { id: 'p1', label: '¿Qué trabajos o proyectos has tenido hasta ahora?', placeholder: 'Cuéntame brevemente tu trayectoria: roles, sectores, tipo de trabajo...', type: 'textarea' },
+          { id: 'p2', label: '¿Qué te funcionó? ¿Qué momentos de trabajo te hicieron sentir vivo/a?', placeholder: 'Proyectos, entornos, dinámicas que te energizaban...', type: 'textarea' },
+          { id: 'p3', label: '¿Qué no funcionó o te hizo daño? ¿Qué dejaste de tolerar?', placeholder: 'Ambientes tóxicos, roles equivocados, patrones repetidos...', type: 'textarea' },
+        ]
+      },
+      {
+        id: 'presente', label: 'Bloque 2 — Presente',
+        title: 'Tu realidad actual',
+        desc: 'Sin filtros. ¿Dónde estás hoy realmente?',
+        questions: [
+          { id: 'pr1', label: '¿Cuál es tu situación laboral actual?', placeholder: 'Trabajo fijo, freelance, en búsqueda, pausa, varios frentes a la vez...', type: 'textarea' },
+          { id: 'pr2', label: '¿Qué te genera más estrés o frustración en lo profesional ahora mismo?', placeholder: 'Incertidumbre económica, falta de dirección, sobrecarga, conflictos...', type: 'textarea' },
+          { id: 'pr3', label: '¿Cuánta energía mental tienes disponible día a día?', placeholder: 'Elige una opción', type: 'select', options: [
+            'Alta: me siento con capacidad y foco',
+            'Media: voy tirando pero me canso pronto',
+            'Baja: estoy en modo supervivencia',
+            'Variable: depende mucho del día'
+          ]},
+        ]
+      },
+      {
+        id: 'ideal', label: 'Bloque 3 — Visión ideal',
+        title: 'Tu trabajo soñado',
+        desc: 'No lo censures. ¿Qué quieres de verdad?',
+        questions: [
+          { id: 'i1', label: '¿Cómo imaginas tu vida profesional ideal en 3 años?', placeholder: 'Qué tipo de trabajo, cómo sería tu día a día, con quién trabajarías...', type: 'textarea' },
+          { id: 'i2', label: '¿Qué es innegociable para ti? ¿Qué necesitas sí o sí?', placeholder: 'Autonomía, ingresos mínimos, flexibilidad, creatividad, propósito, estabilidad...', type: 'textarea' },
+          { id: 'i3', label: '¿Qué te da más miedo de intentarlo?', placeholder: 'El fracaso, el juicio ajeno, no ser suficiente, el dinero, lo desconocido...', type: 'textarea' },
+        ]
+      },
+      {
+        id: 'contexto', label: 'Bloque 4 — Contexto personal',
+        title: 'Tu situación real',
+        desc: 'El plan tiene que ser viable. Cuéntame con qué cuentas.',
+        questions: [
+          { id: 'c1', label: '¿Cuál es tu situación económica actual?', placeholder: 'Ingresos estables/inestables, ahorros, deudas, dependientes económicos...', type: 'textarea' },
+          { id: 'c2', label: '¿Qué recursos tienes disponibles? (tiempo, herramientas, red de contactos, habilidades clave)', placeholder: 'Horas libres, formación, red profesional, habilidades que ya tienes...', type: 'textarea' },
+          { id: 'c3', label: '¿Hay algo más que deba saber para entender tu contexto completo?', placeholder: 'Situación familiar, salud, circunstancias especiales, lo que sea relevante...', type: 'textarea' },
+        ]
+      }
+    ];
+
+    let currentBlock = 0;
+    const answers = {};
+
+    function updateProgress() {
+      const pct = Math.round((currentBlock / blocks.length) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = currentBlock + ' / ' + blocks.length;
+    }
+
+    function renderBlock(idx) {
+      const block = blocks[idx];
+      const container = document.getElementById('stepContainer');
+      let html = `<div class="card">
+        <div class="block-label">${block.label}</div>
+        <h2 class="block-title">${block.title}</h2>
+        <p class="block-desc">${block.desc}</p>`;
+
+      block.questions.forEach((q, qi) => {
+        html += `<div class="question">
+          <label><span class="q-num">${qi+1}.</span> ${q.label}</label>`;
+        if (q.type === 'textarea') {
+          const val = answers[q.id] || '';
+          html += `<textarea id="${q.id}" placeholder="${q.placeholder}" rows="3">${val}</textarea>`;
+        } else if (q.type === 'select') {
+          html += `<select id="${q.id}"><option value="">— Elige una opción —</option>`;
+          q.options.forEach(opt => {
+            const sel = answers[q.id] === opt ? 'selected' : '';
+            html += `<option value="${opt}" ${sel}>${opt}</option>`;
+          });
+          html += `</select>`;
+        }
+        html += `</div>`;
+      });
+
+      html += `<div class="btn-row">`;
+      if (idx > 0) {
+        html += `<button class="btn-back" onclick="goBack()">← Atrás</button>`;
+      } else {
+        html += `<span></span>`;
+      }
+      const isLast = idx === blocks.length - 1;
+      html += `<button class="btn-next" onclick="goNext(${idx})">${isLast ? 'Generar diagnóstico →' : 'Siguiente bloque →'}</button>`;
+      html += `</div></div>`;
+
+      container.innerHTML = html;
+      updateProgress();
+    }
+
+    function saveAnswers(idx) {
+      const block = blocks[idx];
+      block.questions.forEach(q => {
+        const el = document.getElementById(q.id);
+        if (el) answers[q.id] = el.value.trim();
+      });
+    }
+
+    function goNext(idx) {
+      saveAnswers(idx);
+      const block = blocks[idx];
+      for (const q of block.questions) {
+        if (!answers[q.id]) {
+          const el = document.getElementById(q.id);
+          if (el) { el.style.borderColor = '#c9a96e'; el.focus(); }
+          return;
+        }
+      }
+      if (idx === blocks.length - 1) {
+        generateDiagnosis();
+      } else {
+        currentBlock = idx + 1;
+        renderBlock(currentBlock);
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function goBack() {
+      saveAnswers(currentBlock);
+      currentBlock--;
+      renderBlock(currentBlock);
+      window.scrollTo(0, 0);
+    }
+
+    async function generateDiagnosis() {
+      document.getElementById('progressBar').style.display = 'none';
+      document.getElementById('stepContainer').innerHTML = `
+        <div class="card loading-state">
+          <div class="spinner"></div>
+          <p>Analizando tus respuestas...</p>
+          <small>La IA está construyendo tu diagnóstico personalizado. Puede tardar 30–60 segundos.</small>
+        </div>`;
+
+      const prompt = `Actúa como un experto en psicología laboral, coaching profesional y estrategia de carrera con más de 20 años de experiencia ayudando a personas a rediseñar su vida profesional.
+
+Aquí están las respuestas de la persona:
+
+--- TRABAJO PASADO ---
+Trayectoria: ${answers.p1}
+Qué funcionó: ${answers.p2}
+Qué no funcionó: ${answers.p3}
+
+--- TRABAJO ACTUAL ---
+Situación laboral: ${answers.pr1}
+Fuentes de estrés: ${answers.pr2}
+Energía disponible: ${answers.pr3}
+
+--- VISIÓN IDEAL ---
+Vida profesional en 3 años: ${answers.i1}
+Innegociables: ${answers.i2}
+Miedos principales: ${answers.i3}
+
+--- CONTEXTO PERSONAL ---
+Situación económica: ${answers.c1}
+Recursos disponibles: ${answers.c2}
+Contexto adicional: ${answers.c3}
+
+---
+
+Tu tarea:
+1. Analiza patrones psicológicos y profesionales
+2. Detecta incoherencias entre su realidad y su objetivo
+3. Identifica los principales bloqueos (emocionales, cognitivos y estratégicos)
+4. Define su perfil profesional real (no idealizado)
+
+Después genera:
+
+**DIAGNÓSTICO ESTRATÉGICO** con:
+- Problema raíz
+- Riesgos actuales
+- Oportunidades reales
+- Errores que está cometiendo ahora mismo
+
+**PLAN PROFESIONAL PERSONALIZADO** dividido en:
+🔹 Corto plazo (0–3 meses)
+🔹 Medio plazo (3–12 meses)
+🔹 Largo plazo (1–3 años)
+
+El plan debe ser realista según su contexto, sostenible emocionalmente, adaptado a su nivel de energía mental, y orientado a ingresos + bienestar + propósito.
+
+IMPORTANTE:
+- No des consejos genéricos
+- No idealices la situación
+- Prioriza claridad, viabilidad y salud mental
+- Si detectas sobrecarga o autoexigencia, propón simplificación
+- Usa un tono directo, empático y sin condescendencia
+
+Formatea la respuesta con encabezados claros. Comienza con un párrafo breve y honesto que capture la esencia de la situación de esta persona (el "retrato real").`;
+
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 1000,
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+        const data = await res.json();
+        const text = data.content?.[0]?.text || '';
+        renderResult(text);
+      } catch(e) {
+        document.getElementById('stepContainer').innerHTML = `
+          <div class="card">
+            <p class="error-msg">Hubo un error al conectar con la IA. Intenta de nuevo.</p>
+            <button class="btn-restart" onclick="restart()">Reintentar</button>
+          </div>`;
+      }
+    }
+
+    function renderResult(text) {
+      const html = text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+        .replace(/^## (.+)$/gm, '<h3>$1</h3>')
+        .replace(/^🔹 (.+)$/gm, (_, t) => {
+          const badgeClass = t.includes('0–3') || t.includes('Corto') ? 'phase-short' : t.includes('3–12') || t.includes('Medio') ? 'phase-mid' : 'phase-long';
+          return `<span class="phase-badge ${badgeClass}">${t}</span>`;
+        })
+        .replace(/^[-•] (.+)$/gm, '<li>$1</li>')
+        .replace(/(<li>.*<\/li>(\n|$))+/g, m => '<ul>' + m + '</ul>')
+        .replace(/\n\n+/g, '</p><p>')
+        .replace(/^(?!<[hup]|<\/|<strong|<span)(.+)$/gm, '$1');
+
+      document.getElementById('stepContainer').innerHTML = `
+        <div class="result-card">
+          <div class="result-header">
+            <h2>Tu diagnóstico profesional</h2>
+            <p>Generado por IA · Basado en tus respuestas</p>
+          </div>
+          <div class="result-body"><p>${html}</p></div>
+        </div>
+        <button class="btn-restart" onclick="restart()">Empezar de nuevo</button>`;
+    }
+
+    function restart() {
+      currentBlock = 0;
+      Object.keys(answers).forEach(k => delete answers[k]);
+      document.getElementById('progressBar').style.display = 'flex';
+      renderBlock(0);
+      window.scrollTo(0, 0);
+    }
+
+    renderBlock(0);
+  </script>
+</body>
+</html>
